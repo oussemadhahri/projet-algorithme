@@ -1,0 +1,51 @@
+ALGORITHM CountSentenceElements
+
+// Declarations
+VAR
+    sentence : STRING
+    i, length, word_count, vowel_count : INTEGER
+    ch : CHAR
+
+BEGIN
+    // Initialize counters
+    length <- 0        // Total number of characters
+    word_count <- 1    // Number of words (start at 1)
+    vowel_count <- 0   // Number of vowels
+
+    // User input
+    WRITE "Enter a sentence ending with a period '.' :"
+    READ sentence
+
+    // Traverse characters until a period '.' is encountered
+    i <- 1
+    WHILE i <= LENGTH(sentence) AND SUBSTRING(sentence, i, 1) <> "." DO
+        ch <- SUBSTRING(sentence, i, 1)
+
+        // Count this character
+        length <- length + 1
+
+        // Check if ch is a vowel (case-insensitive)
+        IF ch = "a" OR ch = "e" OR ch = "i" OR ch = "o" OR ch = "u" OR
+            ch = "A" OR ch = "E" OR ch = "I" OR ch = "O" OR ch = "U" THEN
+            vowel_count <- vowel_count + 1
+        ENDIF
+
+        // Count words on spaces
+        IF ch = " " THEN
+            word_count <- word_count + 1
+        ENDIF
+
+        i <- i + 1
+    ENDWHILE
+
+    // If the next character is '.', count it in the total length
+    IF i <= LENGTH(sentence) AND SUBSTRING(sentence, i, 1) = "." THEN
+        length <- length + 1
+    ENDIF
+
+    // Output results
+    WRITE "Sentence length: ", length
+    WRITE "Word count: ", word_count
+    WRITE "Vowel count: ", vowel_count
+
+END ALGORITHM
